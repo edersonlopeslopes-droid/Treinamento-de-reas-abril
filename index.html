@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cronograma — Novas Lideranças — Abril 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ec;
+    --surface: #ffffff;
+    --dark: #1a1a2e;
+    --gold: #c8933a;
+    --gold-light: #f0c97a;
+    --red: #d64045;
+    --green: #2d6a4f;
+    --blue: #2b4590;
+    --purple: #6b5b95;
+    --teal: #1a7a6e;
+    --muted: #8a8476;
+    --border: rgba(26,26,46,0.1);
+    --shadow: 0 4px 24px rgba(26,26,46,0.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Instrument Sans', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: #111111;
+    padding: 18px 20px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,147,58,0.15) 0%, transparent 70%);
+    top: -100px; right: -60px;
+    border-radius: 50%;
+  }
+  .header-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(200,147,58,0.15);
+    border: 1px solid rgba(200,147,58,0.4);
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+  .header-tag span {
+    width: 5px; height: 5px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: blink 2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .header h1 em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+  .header-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+  }
+
+  /* LIVE CLOCK */
+  .live-clock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 6px 12px;
+    width: fit-content;
+  }
+  .live-dot {
+    width: 7px; height: 7px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+    flex-shrink: 0;
+  }
+  .live-clock-time {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .live-clock-date {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.5px;
+  }
+
+  /* TABS */
+  .tabs-wrapper {
+    background: #111111;
+    padding: 0 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 14px 16px 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.35);
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+  .tab:hover { color: rgba(255,255,255,0.7); }
+  .tab.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+  .tab .tab-date {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.6;
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+  }
+  .tab.today-tab .tab-date { color: #4ade80; opacity: 1; }
+
+  /* DAY CONTENT */
+  .day-content { display: none; padding: 24px 16px 40px; }
+  .day-content.active { display: block; }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* TIMELINE */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 46px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--border) 0%, var(--border) 100%);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  /* TIME COLUMN */
+  .time-col {
+    width: 42px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-top: 14px;
+  }
+  .time-start {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .time-end {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* DOT */
+  .dot-col {
+    width: 12px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    flex-shrink: 0;
+  }
+
+  /* SESSION CARD */
+  .session-card {
+    flex: 1;
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid transparent;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .session-card:hover { transform: translateY(-1px); box-shadow: 0 8px 32px rgba(26,26,46,0.12); }
+  .session-card.expanded .card-details { display: block; }
+
+  /* category colours */
+  .cat-ceo  { border-left-color: #c8933a; }
+  .cat-gp   { border-left-color: #2b4590; }
+  .cat-fin  { border-left-color: #2d6a4f; }
+  .cat-mkt  { border-left-color: #9b2335; }
+  .cat-ti   { border-left-color: #1a7a6e; }
+  .cat-op   { border-left-color: #c8933a; }
+  .cat-online { border-left-color: #6b21a8; }
+  .cat-lunch { border-left-color: var(--gold); background: rgba(200,147,58,0.06); cursor: default; }
+  .cat-other { border-left-color: #6b5b95; }
+
+  .lunch { cursor: default; }
+
+  .card-dept {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: var(--muted);
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 3px 8px;
+    border-radius: 100px;
+  }
+
+  .card-details {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .detail-row {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .detail-label {
+    color: var(--muted);
+    width: 60px;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+  .detail-val { color: var(--dark); }
+
+  /* DURATION BADGE */
+  .duration-badge {
+    position: absolute;
+    top: 10px; right: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 2px 7px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ONLINE BADGE */
+  .online-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #6b21a8;
+    background: rgba(107,33,168,0.08);
+    border: 1px solid rgba(107,33,168,0.2);
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-bottom: 6px;
+  }
+
+  /* NOW INDICATOR */
+  .now-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 0 0 12px 58px;
+    position: relative;
+    z-index: 10;
+  }
+  .now-dot-outer {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 4px rgba(214,64,69,0.2);
+    flex-shrink: 0;
+    margin-left: -7px;
+  }
+  .now-line {
+    flex: 1;
+    height: 2px;
+    background: var(--red);
+    margin-left: 2px;
+  }
+  .now-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-left: 6px;
+    flex-shrink: 0;
+  }
+
+  /* PAST/CURRENT */
+  .session-card.past { opacity: 0.45; }
+  .session-card.current {
+    box-shadow: 0 0 0 2px var(--red), var(--shadow);
+  }
+
+  /* TOUR / SPECIAL CARD */
+  .card-note {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  @media (min-width: 600px) {
+    .header { padding: 28px 32px 24px; }
+    .tabs-wrapper { padding: 0 32px; }
+    .day-content { padding: 32px 32px 60px; }
+    .header h1 { font-size: 28px; }
+    .card-title { font-size: 15px; }
+    .time-col { width: 52px; }
+    .time-start { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-tag"><span></span> Treinamento de Áreas</div>
+  <h1>Novas <em>Lideranças</em></h1>
+  <div class="header-sub">Abril 2026 · 5 dias presenciais</div>
+  <div class="live-clock">
+    <div class="live-dot"></div>
+    <div class="live-clock-time" id="clock">--:--</div>
+    <div class="live-clock-date" id="clock-date">carregando…</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab" data-day="0" onclick="switchDay(0)">Dia 1<span class="tab-date">13 abr</span></button>
+    <button class="tab" data-day="1" onclick="switchDay(1)">Dia 2<span class="tab-date">14 abr</span></button>
+    <button class="tab" data-day="2" onclick="switchDay(2)">Dia 3<span class="tab-date">15 abr</span></button>
+    <button class="tab" data-day="3" onclick="switchDay(3)">Dia 4<span class="tab-date">16 abr</span></button>
+    <button class="tab" data-day="4" onclick="switchDay(4)">Dia 5<span class="tab-date">17 abr</span></button>
+
+  </div>
+</div>
+
+<!-- ===== DIA 1 — 13/04 ===== -->
+<div class="day-content" id="day-0">
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#c8933a"></div> CEO / Liderança</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2b4590"></div> GP Estratégico</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#9b2335"></div> Marketing</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1a7a6e"></div> TI / Cobrança</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c8933a;opacity:0.5"></div> Almoço</div>
+  </div>
+  <div class="timeline" id="timeline-0">
+
+    <div class="timeline-item" data-start="08:00" data-end="09:00">
+      <div class="time-col"><div class="time-start">08:00</div><div class="time-end">09:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#c8933a;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-ceo" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#c8933a">CEO · Márcio Pauliki</div>
+        <div class="card-title">Planejamento Estratégico — Bem-vindo</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Márcio Pauliki</span>
+          <span class="meta-chip">📍 Sala do Conselho</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Márcio Pauliki</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala do Conselho — Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="09:00" data-end="10:30">
+      <div class="time-col"><div class="time-start">09:00</div><div class="time-end">10:30</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2b4590;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-gp" onclick="toggleCard(this)">
+        <span class="duration-badge">1h30</span>
+        <div class="card-dept" style="color:#2b4590">GP Estratégico</div>
+        <div class="card-title">Código de Ética e Conduta</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Suzana / Ederson / Larissa</span>
+          <span class="meta-chip">📍 Sala do Conselho</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Suzana / Ederson / Larissa</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala do Conselho — Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="10:30" data-end="11:30">
+      <div class="time-col"><div class="time-start">10:30</div><div class="time-end">11:30</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2b4590;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-gp" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#2b4590">GP Estratégico</div>
+        <div class="card-title">Tour CDAM</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Ederson / Suzana / Eliabe</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Ederson / Suzana / Eliabe</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="11:30" data-end="12:10">
+      <div class="time-col"><div class="time-start">11:30</div><div class="time-end">12:10</div></div>
+      <div class="dot-col"><div class="dot" style="background:#1a7a6e;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-ti" onclick="toggleCard(this)">
+        <span class="duration-badge">40min</span>
+        <div class="card-dept" style="color:#1a7a6e">Logística</div>
+        <div class="card-title">Tour na Logística</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Jefferson</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Jefferson</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="12:10" data-end="13:30">
+      <div class="time-col"><div class="time-start">12:10</div><div class="time-end">13:30</div></div>
+      <div class="dot-col"><div class="dot" style="background:#c8933a;opacity:0.6;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-lunch lunch">
+        <span class="duration-badge">1h20</span>
+        <div class="card-dept" style="color:var(--gold)">Intervalo</div>
+        <div class="card-title">🍽️ Almoço</div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="13:30" data-end="14:30">
+      <div class="time-col"><div class="time-start">13:30</div><div class="time-end">14:30</div></div>
+      <div class="dot-col"><div class="dot" style="background:#9b2335;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-mkt" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#9b2335">GP Estratégico</div>
+        <div class="card-title">Marketing Profissional</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Claudia</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Claudia</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="14:30" data-end="16:00">
+      <div class="time-col"><div class="time-start">14:30</div><div class="time-end">16:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#1a7a6e;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-ti" onclick="toggleCard(this)">
+        <span class="duration-badge">1h30</span>
+        <div class="card-dept" style="color:#1a7a6e">TI</div>
+        <div class="card-title">Processos de T.I e Help Desk</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Adriano</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Adriano</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="16:00" data-end="18:00">
+      <div class="time-col"><div class="time-start">16:00</div><div class="time-end">18:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#6b5b95;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-other" onclick="toggleCard(this)">
+        <span class="duration-badge">2h</span>
+        <div class="card-dept">Cobrança</div>
+        <div class="card-title">Painel Cobmais / Práticas de Acionamento</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Jocimara</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Jocimara</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== DIA 2 — 14/04 ===== -->
+<div class="day-content" id="day-1">
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#2d6a4f"></div> Financeiro</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2b4590"></div> GP Estratégico</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6b5b95"></div> Outros</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c8933a;opacity:0.5"></div> Almoço</div>
+  </div>
+  <div class="timeline" id="timeline-1">
+
+    <div class="timeline-item" data-start="08:00" data-end="10:00">
+      <div class="time-col"><div class="time-start">08:00</div><div class="time-end">10:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2d6a4f;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-fin" onclick="toggleCard(this)">
+        <span class="duration-badge">2h</span>
+        <div class="card-dept" style="color:#2d6a4f">Financeiro</div>
+        <div class="card-title">Web Caixa / Cartões / PO's</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Efigênia / Josiane</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Efigênia / Josiane</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="10:00" data-end="11:00">
+      <div class="time-col"><div class="time-start">10:00</div><div class="time-end">11:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#c8933a;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-op" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept">Gerente Divisional</div>
+        <div class="card-title">Layout de Loja</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Carriel</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Carriel</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="11:00" data-end="12:00">
+      <div class="time-col"><div class="time-start">11:00</div><div class="time-end">12:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2b4590;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-gp" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#2b4590">GP Estratégico</div>
+        <div class="card-title">Sistemas</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Larissa / Tiago</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Larissa / Tiago</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="12:00" data-end="13:00">
+      <div class="time-col"><div class="time-start">12:00</div><div class="time-end">13:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#c8933a;opacity:0.6;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-lunch lunch">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:var(--gold)">Intervalo</div>
+        <div class="card-title">🍽️ Almoço</div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="13:00" data-end="14:00">
+      <div class="time-col"><div class="time-start">13:00</div><div class="time-end">14:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#6b5b95;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-other" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept">Ouvidoria</div>
+        <div class="card-title">Ouvidoria</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Juliana</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Juliana</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="14:00" data-end="15:00">
+      <div class="time-col"><div class="time-start">14:00</div><div class="time-end">15:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#c8933a;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-op" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept">Giro / Estoque / Cadastro</div>
+        <div class="card-title">Metodologia e Padrão de Análises / Distribuição de Produtos</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Rostein</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Rostein</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="15:00" data-end="17:00">
+      <div class="time-col"><div class="time-start">15:00</div><div class="time-end">17:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2d6a4f;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-fin" onclick="toggleCard(this)">
+        <span class="duration-badge">2h</span>
+        <div class="card-dept" style="color:#2d6a4f">Controladoria</div>
+        <div class="card-title">DRE, Indicadores, Alçadas e Frete e Montagem</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Cristiano</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Cristiano</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="17:00" data-end="18:00">
+      <div class="time-col"><div class="time-start">17:00</div><div class="time-end">18:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#6b5b95;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-other" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept">Fiscal</div>
+        <div class="card-title">Lançamentos, Notas e Processos Contábeis</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 José William e Fabíola</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">José William e Fabíola</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== DIA 3 — 15/04 ===== -->
+<div class="day-content" id="day-2">
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#9b2335"></div> Marketing</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6b5b95"></div> Outros</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c8933a;opacity:0.5"></div> Almoço</div>
+  </div>
+  <div class="timeline" id="timeline-2">
+
+    <div class="timeline-item" data-start="08:00" data-end="09:00">
+      <div class="time-col"><div class="time-start">08:00</div><div class="time-end">09:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#9b2335;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-mkt" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#9b2335">Marketing</div>
+        <div class="card-title">Relacionamento com o Cliente</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Bruno</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Bruno</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="09:00" data-end="10:00">
+      <div class="time-col"><div class="time-start">09:00</div><div class="time-end">10:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#9b2335;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-mkt" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#9b2335">Marketing</div>
+        <div class="card-title">Marketing Digital</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Bruno</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Bruno</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="10:00" data-end="11:00">
+      <div class="time-col"><div class="time-start">10:00</div><div class="time-end">11:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#6b5b95;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-other" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept">Comercial</div>
+        <div class="card-title">Política Salarial</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Fabio Jose</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Fabio Jose</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="11:00" data-end="12:00">
+      <div class="time-col"><div class="time-start">11:00</div><div class="time-end">12:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#6b5b95;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-other" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept">CQ</div>
+        <div class="card-title">Processo de Assistência Técnica</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Cleyton</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Cleyton</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="12:00" data-end="13:00">
+      <div class="time-col"><div class="time-start">12:00</div><div class="time-end">13:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#c8933a;opacity:0.6;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-lunch lunch">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:var(--gold)">Intervalo</div>
+        <div class="card-title">🍽️ Almoço</div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="13:00" data-end="15:00">
+      <div class="time-col"><div class="time-start">13:00</div><div class="time-end">15:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#6b5b95;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-other" onclick="toggleCard(this)">
+        <span class="duration-badge">2h</span>
+        <div class="card-dept">Crédito</div>
+        <div class="card-title">Política de Crédito</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Tatiane</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Tatiane</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="15:00" data-end="18:00">
+      <div class="time-col"><div class="time-start">15:00</div><div class="time-end">18:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#9b2335;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-mkt" onclick="toggleCard(this)">
+        <span class="duration-badge">3h</span>
+        <div class="card-dept" style="color:#9b2335">Marketing / Comercial</div>
+        <div class="card-title">Encantamento, Selos e Campanhas</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Claudio</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Claudio</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== DIA 4 — 16/04 ===== -->
+<div class="day-content" id="day-3">
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#2b4590"></div> E-commerce / GP</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2d6a4f"></div> Soluções Financeiras</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6b5b95"></div> Outros</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c8933a;opacity:0.5"></div> Almoço</div>
+  </div>
+  <div class="timeline" id="timeline-3">
+
+    <div class="timeline-item" data-start="08:00" data-end="09:00">
+      <div class="time-col"><div class="time-start">08:00</div><div class="time-end">09:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2b4590;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-gp" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#2b4590">E-commerce</div>
+        <div class="card-title">Vendedor.com</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Alessandra</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Alessandra</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="09:00" data-end="11:00">
+      <div class="time-col"><div class="time-start">09:00</div><div class="time-end">11:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#6b5b95;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-other" onclick="toggleCard(this)">
+        <span class="duration-badge">2h</span>
+        <div class="card-dept">Bate Papo ADM</div>
+        <div class="card-title">Painel Cobmais / Práticas de Acionamento de Cobrança</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Rogério Klass</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Rogério Klass</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="11:00" data-end="12:00">
+      <div class="time-col"><div class="time-start">11:00</div><div class="time-end">12:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2d6a4f;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-fin" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#2d6a4f">Soluções Financeiras</div>
+        <div class="card-title">Empréstimos MM</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Veronica</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Veronica</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="12:00" data-end="13:00">
+      <div class="time-col"><div class="time-start">12:00</div><div class="time-end">13:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#c8933a;opacity:0.6;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-lunch lunch">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:var(--gold)">Intervalo</div>
+        <div class="card-title">🍽️ Almoço</div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="13:00" data-end="14:00">
+      <div class="time-col"><div class="time-start">13:00</div><div class="time-end">14:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2d6a4f;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-fin" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#2d6a4f">Soluções Financeiras</div>
+        <div class="card-title">Empréstimos MM (continuação)</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Veronica</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Veronica</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="14:00" data-end="15:30">
+      <div class="time-col"><div class="time-start">14:00</div><div class="time-end">15:30</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2b4590;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-gp" onclick="toggleCard(this)">
+        <span class="duration-badge">1h30</span>
+        <div class="card-dept" style="color:#2b4590">GP ADM</div>
+        <div class="card-title">Benefícios MM, Wappi — Ponto</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Ana Paula ou Kelly</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Ana Paula ou Kelly</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="15:30" data-end="17:30">
+      <div class="time-col"><div class="time-start">15:30</div><div class="time-end">17:30</div></div>
+      <div class="dot-col"><div class="dot" style="background:#6b5b95;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-other" onclick="toggleCard(this)">
+        <span class="duration-badge">2h</span>
+        <div class="card-dept">Auditoria</div>
+        <div class="card-title">Processos de Auditoria</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Rubia / Henrique</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Rubia / Henrique</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="17:30" data-end="18:30">
+      <div class="time-col"><div class="time-start">17:30</div><div class="time-end">18:30</div></div>
+      <div class="dot-col"><div class="dot" style="background:#c8933a;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-op" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept">Compras</div>
+        <div class="card-title">Linha Branca, Marrom, Eletro, Móveis, Informática e Pneus</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Rodrigo Bodaneze</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Rodrigo Bodaneze</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== DIA 5 — 17/04 ===== -->
+<div class="day-content" id="day-4">
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#6b5b95"></div> Jurídico</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2b4590"></div> GP Estratégico</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c8933a;opacity:0.5"></div> Almoço</div>
+  </div>
+  <div class="timeline" id="timeline-4">
+
+    <div class="timeline-item" data-start="08:00" data-end="10:00">
+      <div class="time-col"><div class="time-start">08:00</div><div class="time-end">10:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#6b5b95;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-other" onclick="toggleCard(this)">
+        <span class="duration-badge">2h</span>
+        <div class="card-dept">Jurídico</div>
+        <div class="card-title">Jurídico</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Rita</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Rita</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="10:00" data-end="11:00">
+      <div class="time-col"><div class="time-start">10:00</div><div class="time-end">11:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2b4590;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-gp" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#2b4590">GP Estratégico</div>
+        <div class="card-title">Quadro de Loja e MOP</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Eduardo</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Eduardo</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="11:00" data-end="12:00">
+      <div class="time-col"><div class="time-start">11:00</div><div class="time-end">12:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2b4590;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-gp" onclick="toggleCard(this)">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:#2b4590">GP Estratégico</div>
+        <div class="card-title">Marketing Profissional</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Claudia</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Claudia</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="12:00" data-end="13:00">
+      <div class="time-col"><div class="time-start">12:00</div><div class="time-end">13:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#c8933a;opacity:0.6;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-lunch lunch">
+        <span class="duration-badge">1h</span>
+        <div class="card-dept" style="color:var(--gold)">Intervalo</div>
+        <div class="card-title">🍽️ Almoço</div>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-start="13:00" data-end="15:00">
+      <div class="time-col"><div class="time-start">13:00</div><div class="time-end">15:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#2b4590;border-color:var(--bg)"></div></div>
+      <div class="session-card cat-gp" onclick="toggleCard(this)">
+        <span class="duration-badge">2h</span>
+        <div class="card-dept" style="color:#2b4590">GP Estratégico</div>
+        <div class="card-title">Recrutamento e Seleção</div>
+        <div class="card-meta">
+          <span class="meta-chip">👤 Suzana / Larissa</span>
+          <span class="meta-chip">📍 Sala 04 — CDM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">Instrutor</span><span class="detail-val">Suzana / Larissa</span></div>
+          <div class="detail-row"><span class="detail-label">Local</span><span class="detail-val">Sala 04 — CDM · Presencial</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<script>
+  // ─── DATA ───────────────────────────────────────────────
+  const DAY_DATES = [
+    { day: 0, date: new Date(2026, 3, 13) },  // 13 abr
+    { day: 1, date: new Date(2026, 3, 14) },  // 14 abr
+    { day: 2, date: new Date(2026, 3, 15) },  // 15 abr
+    { day: 3, date: new Date(2026, 3, 16) },  // 16 abr
+    { day: 4, date: new Date(2026, 3, 17) },  // 17 abr
+
+  ];
+
+  // ─── CLOCK ──────────────────────────────────────────────
+  function updateClock() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    document.getElementById('clock').textContent = `${h}:${m}`;
+    const days = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+    const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    document.getElementById('clock-date').textContent =
+      `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+
+  // ─── TABS ───────────────────────────────────────────────
+  let activeDay = 0;
+
+  function switchDay(idx) {
+    document.querySelectorAll('.day-content').forEach(d => d.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('day-' + idx).classList.add('active');
+    document.querySelector('[data-day="' + idx + '"]').classList.add('active');
+    activeDay = idx;
+    updateNowIndicator();
+  }
+
+  // ─── TODAY AUTO-SELECT ──────────────────────────────────
+  function initActiveDay() {
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+    let found = -1;
+    DAY_DATES.forEach(({day, date}) => {
+      if (!date) return;
+      const ds = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+      if (ds === todayStr) {
+        found = day;
+        document.querySelector(`[data-day="${day}"]`).classList.add('today-tab');
+      }
+    });
+    switchDay(found >= 0 ? found : 0);
+  }
+
+  // ─── NOW INDICATOR ──────────────────────────────────────
+  function timeToMinutes(str) {
+    const [h, m] = str.split(':').map(Number);
+    return h * 60 + m;
+  }
+
+  function updateNowIndicator() {
+    document.querySelectorAll('.now-indicator').forEach(el => el.remove());
+    document.querySelectorAll('.session-card').forEach(c => {
+      c.classList.remove('current', 'past');
+    });
+
+    const now = new Date();
+    const dayData = DAY_DATES[activeDay];
+    if (!dayData || !dayData.date) return;
+
+    const d = dayData.date;
+    const isSameDay = d.getFullYear() === now.getFullYear() &&
+                      d.getMonth() === now.getMonth() &&
+                      d.getDate() === now.getDate();
+
+    const timeline = document.getElementById('timeline-' + activeDay);
+    if (!timeline) return;
+    const items = timeline.querySelectorAll('.timeline-item');
+
+    if (!isSameDay) {
+      const isPast = d < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (isPast) {
+        items.forEach(item => {
+          item.querySelector('.session-card')?.classList.add('past');
+        });
+      }
+      return;
+    }
+
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+    let indicatorInserted = false;
+
+    items.forEach((item) => {
+      const start = timeToMinutes(item.dataset.start);
+      const end = timeToMinutes(item.dataset.end);
+      const card = item.querySelector('.session-card');
+
+      if (nowMins > end) {
+        card?.classList.add('past');
+      } else if (nowMins >= start && nowMins < end) {
+        card?.classList.add('current');
+        if (!indicatorInserted) {
+          const ind = document.createElement('div');
+          ind.className = 'now-indicator';
+          ind.innerHTML = `<div class="now-dot-outer"></div><div class="now-line"></div><div class="now-label">Agora</div>`;
+          item.before(ind);
+          indicatorInserted = true;
+          setTimeout(() => ind.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+        }
+      }
+    });
+
+    if (!indicatorInserted && items.length > 0) {
+      const firstStart = timeToMinutes(items[0].dataset.start || '08:00');
+      if (nowMins < firstStart) {
+        const ind = document.createElement('div');
+        ind.className = 'now-indicator';
+        ind.innerHTML = `<div class="now-dot-outer"></div><div class="now-line"></div><div class="now-label">Agora</div>`;
+        timeline.prepend(ind);
+      }
+    }
+  }
+
+  // ─── CARD TOGGLE ────────────────────────────────────────
+  function toggleCard(card) {
+    if (card.classList.contains('lunch')) return;
+    card.classList.toggle('expanded');
+  }
+
+  // ─── INIT ────────────────────────────────────────────────
+  initActiveDay();
+  setInterval(updateNowIndicator, 60000);
+</script>
+</body>
+</html>
